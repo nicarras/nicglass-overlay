@@ -35,11 +35,13 @@ missions, cargo, trades, salvage, deliveries and reputation at a glance — with
 opening the MobiGlass.
 
 It works by reading the `Game.log` file that Star Citizen already writes to your disk.
+If you switch on the game's own telemetry service (Star Citizen 5.0), it also listens to
+that, read-only, for ship, vitals and wallet readings.
 It never touches the game itself: no injected code, no memory reading, no automated
 input. See **[Is this safe to use?](#is-this-safe-to-use)**.
 
 > An unofficial, fan-made project. Not affiliated with Cloud Imperium Games.
-> **This is an early release (v0.1).** Expect rough edges, and please report them (see
+> **This is an early release (v0.2).** Expect rough edges, and please report them (see
 > [Bug reports and questions](#bug-reports-and-questions)).
 
 ---
@@ -365,10 +367,18 @@ players, and use theirs, through a shared community price database:
    - **Share my market data** — upload the prices you see.
    - **Use community prices** — let other players' prices inform your Advisor.
 
-Price sharing only ever sends market prices. Your journal, purchase ledger and session
-history stay on your PC; the only way your logs leave it is the separate
-[diagnostic logs](#optional-diagnostic-logs) setting. **Unlink** disconnects at any
-time.
+A shared price is not anonymous. Each one is stored with your RSI handle and a
+scrambled ID made from your account ID, along with the location, commodity, price,
+quantity, time, and game and overlay version. Other linked players are not shown your
+handle or account. Their overlays can read the scrambled ID, so they can tell which
+prices came from the same person, and when and where, but not which account it is. A
+stored price is deleted about 120 days after you saw it, or later if you see that
+market again, which updates it.
+
+Your journal, purchase ledger and session history stay on your PC; the only way your
+logs leave it is the separate [diagnostic logs](#optional-diagnostic-logs) setting.
+**Unlink** disconnects at any time and stops sharing, but it does not delete prices
+you have already sent.
 
 <img src="images/settings-connections.png" width="640" alt="Settings, Connections tab before linking: Account shows not linked, a Link account button, and the Share my market data and Use community prices switches, both off.">
 
