@@ -360,12 +360,17 @@ Every time you buy or sell, the overlay records the price. These prices always s
 your PC and feed the trade Advisor. If you like, you can also share them with other
 players, and use theirs, through a shared community price database:
 
-1. Open **Settings → Connections** and click **Link account**.
-2. Your browser opens so you can sign in and approve the link. Come back to the overlay
-   when you're done.
+1. Open **Settings → Connections** and click **Sign in with Sigil**. [Sigil](https://www.sigilid.space/)
+   is an independent, fan-made sign-in service for Star Citizen players.
+2. Your browser opens so you can sign in and approve the link. Approve every item: without
+   them the overlay can't stay signed in. Come back to the overlay when you're done.
 3. Choose what to share. Both switches start **off**:
    - **Share my market data** — upload the prices you see.
    - **Use community prices** — let other players' prices inform your Advisor.
+
+**Linked before version 0.2.1?** Sign-in used to go through UCI, which has shut down. Your
+overlay now shows as not linked: sign in with Sigil once to carry on. Prices stored on
+your PC are not affected.
 
 A shared price is not anonymous. Each one is stored with your RSI handle and a
 scrambled ID made from your account ID, along with the location, commodity, price,
@@ -380,7 +385,7 @@ logs leave it is the separate [diagnostic logs](#optional-diagnostic-logs) setti
 **Unlink** disconnects at any time and stops sharing, but it does not delete prices
 you have already sent.
 
-<img src="images/settings-connections.png" width="640" alt="Settings, Connections tab before linking: Account shows not linked, a Link account button, and the Share my market data and Use community prices switches, both off.">
+<img src="images/settings-connections.png" width="640" alt="Settings, Connections tab before linking: Account shows not linked, a sign-in button, and the Share my market data and Use community prices switches, both off.">
 
 **Known limitation:** sharing prices between players is new. Uploading and reading
 back your own prices is tested, but the full exchange between two real players'

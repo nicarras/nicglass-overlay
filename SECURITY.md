@@ -28,13 +28,13 @@ its attack surface:
   hook the game process, read game memory, or automate input.
 - It serves the widget pages over a **localhost** HTTP/SSE server bound to the local
   machine.
-- Optional cloud sync of market price observations authenticates via UCI OIDC →
+- Optional cloud sync of market price observations authenticates via Sigil OIDC →
   Amazon Cognito → short-lived STS credentials → DynamoDB. There are no long-lived
-  cloud keys in the client; the one persistent secret (a UCI refresh token) is stored
+  cloud keys in the client; the one persistent secret (a Sigil refresh token) is stored
   encrypted at rest, outside the state directory.
 
 - Optional **diagnostic log sharing** (off by default in public releases) uploads log
-  files with the same short-lived credentials. A Lambda verifies the caller's UCI
+  files with the same short-lived credentials. A Lambda verifies the caller's Sigil
   token and hands back a presigned upload that can only write under that caller's
   own folder; the client has no direct storage permission and cannot read anything
   back. Machine details (PC name, network addresses, Windows user name, home folder)
