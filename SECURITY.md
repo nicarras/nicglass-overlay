@@ -30,8 +30,12 @@ its attack surface:
   machine.
 - Optional cloud sync of market price observations authenticates via Sigil OIDC →
   Amazon Cognito → short-lived STS credentials → DynamoDB. There are no long-lived
-  cloud keys in the client; the one persistent secret (a Sigil refresh token) is stored
+  cloud keys in the client; the persistent secret for it (a Sigil refresh token) is stored
   encrypted at rest, outside the state directory.
+
+- Optional **Discord mute and deafen** (touch panel only, off until the player allows it in Discord) talks to the
+  Discord app on the same PC through Discord's documented local connection. It uses PKCE with no client secret. Its
+  refresh token is stored the same way as the Sigil one; the access token stays in memory.
 
 - Optional **diagnostic log sharing** (off by default in public releases) uploads log
   files with the same short-lived credentials. A Lambda verifies the caller's Sigil

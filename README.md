@@ -76,6 +76,7 @@ further down.
 - [Optional: OCR (reading numbers off your screen)](#optional-ocr-reading-numbers-off-your-screen)
 - [Optional: cloud price sharing](#optional-cloud-price-sharing)
 - [Optional: your career online (Periplus)](#optional-your-career-online-periplus)
+- [Optional: Discord on the touch panel](#optional-discord-on-the-touch-panel)
 - [Optional: diagnostic logs](#optional-diagnostic-logs)
 - [Performance impact](#performance-impact)
 - [Troubleshooting](#troubleshooting)
@@ -422,6 +423,22 @@ the Journal panel, where you can tick off their steps.
 - **How long:** until you delete it. **Delete my online profile** in Settings, or **Delete my
   profile** on the site, removes everything there and turns both kinds of syncing off. Your own copy on your
   PC stays. Turning a switch off only stops new uploads.
+
+## Optional: Discord on the touch panel
+
+If you use the touch panel on a second screen, its Deck can mute and deafen you in the
+Discord app on the same PC.
+
+- **Who can use it:** for now, only the developer and people invited to test it. Discord
+  limits this permission, so for anyone else the button says it is not allowed.
+- **Nothing happens until you tap "Connect Discord"** and allow it in Discord's own window.
+- **What it can do:** read and change your Discord voice settings. The overlay uses that
+  only for mute and deafen. It does not read messages, and it does not listen to calls.
+- **What is kept:** a sign-in key from Discord, encrypted on your PC. To take the
+  permission back, remove the app in Discord under **User Settings → Authorized Apps**.
+
+The Deck's game volume needs no sign-in. It uses the same per-app volume as Windows'
+own Volume Mixer.
 
 ## Optional: diagnostic logs
 
