@@ -43,6 +43,16 @@ its attack surface:
   TLS-only, and deletes uploads after 90 days. What is sent is listed in the
   README's *Diagnostic logs* section.
 
-Personal play documents (journal, ledger, session history) stay on the local machine
-by design and are not uploaded. Raw log files leave the machine only through
+- Optional **career sync** (off by default) copies play-session records to a private
+  table that only two Lambdas can access. The one that writes takes the player's identity from the
+  verified Sigil token, never from the request, and refuses any field it does not know.
+  The website reads the same records back with its own sign-in, which it keeps in memory
+  only. Profiles are private unless the player turns on a share link on the website. The
+  second Lambda serves those links without a sign-in: it can only read, checks that the link
+  is still on at every visit, and removes what the player chose not to show.
+  A player can delete everything from the overlay or the website. What is sent is
+  listed in the README's *Your career online* section.
+
+The journal and purchase ledger stay on the local machine by design and are not
+uploaded, and neither is session history unless career sync is on. Raw log files leave the machine only through
 diagnostic log sharing, above.

@@ -75,6 +75,7 @@ further down.
 - [Moving and arranging panels](#moving-and-arranging-panels)
 - [Optional: OCR (reading numbers off your screen)](#optional-ocr-reading-numbers-off-your-screen)
 - [Optional: cloud price sharing](#optional-cloud-price-sharing)
+- [Optional: your career online (Periplus)](#optional-your-career-online-periplus)
 - [Optional: diagnostic logs](#optional-diagnostic-logs)
 - [Performance impact](#performance-impact)
 - [Troubleshooting](#troubleshooting)
@@ -380,8 +381,10 @@ prices came from the same person, and when and where, but not which account it i
 stored price is deleted about 120 days after you saw it, or later if you see that
 market again, which updates it.
 
-Your journal, purchase ledger and session history stay on your PC; the only way your
-logs leave it is the separate [diagnostic logs](#optional-diagnostic-logs) setting.
+Price sharing sends nothing else. Your journal and purchase ledger always stay on your PC,
+and your session history does too unless you turn on
+[career sync](#optional-your-career-online-periplus). The only way your logs leave it is the
+separate [diagnostic logs](#optional-diagnostic-logs) setting.
 **Unlink** disconnects at any time and stops sharing, but it does not delete prices
 you have already sent.
 
@@ -391,6 +394,28 @@ you have already sent.
 back your own prices is tested, but the full exchange between two real players'
 accounts has not been exercised yet; it is still being verified. If a
 shared price looks wrong, please report it.
+
+## Optional: your career online (Periplus)
+
+[Periplus](https://nicarras.com/star-citizen/periplus/) is a private website that shows your play
+history: the ports you visited, the contracts you flew, the ships you used and what you traded.
+It's **off** unless you turn it on, and only the overlay can turn it on:
+
+1. Link your account in **Settings → Connections**, as for price sharing.
+2. Turn on **Sync my career to Periplus**.
+3. Open [Periplus](https://nicarras.com/star-citizen/periplus/) and sign in with the same Sigil account.
+
+- **What is sent:** your RSI handle, and for each play session: when you played, the game version,
+  missions, places, ships, purchases, blueprints, deaths in a ship, and the aUEC amounts in the
+  game's own log. Turning it on also sends the past sessions the overlay has recorded.
+- **Never sent:** your wallet balance or anything else from the game's telemetry, other players'
+  names, or your log files.
+- **Who can see it:** on the site, only you, when signed in. If you want to show your profile, you
+  can turn on a link there, choose what it shows, and turn it off again at any time. The developer runs the storage, so
+  could technically read it, but does not share or sell it.
+- **How long:** until you delete it. **Delete my online profile** in Settings, or **Delete my
+  profile** on the site, removes everything there and turns syncing off. Your own copy on your PC
+  stays. Turning the switch off only stops new uploads.
 
 ## Optional: diagnostic logs
 
