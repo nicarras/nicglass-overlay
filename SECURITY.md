@@ -53,6 +53,10 @@ its attack surface:
   A player can delete everything from the overlay or the website. What is sent is
   listed in the README's *Your career online* section.
 
-The journal and purchase ledger stay on the local machine by design and are not
-uploaded, and neither is session history unless career sync is on. Raw log files leave the machine only through
+- Optional **journal sync** (off by default, separate from career sync) keeps the journal and the player's plans the
+  same in the overlay and in that table. They are never part of a shared profile: the public Lambda reads only session
+  records.
+
+The purchase ledger stays on the local machine by design and is not uploaded. Neither is the
+journal or the session history unless its own sync is on. Raw log files leave the machine only through
 diagnostic log sharing, above.

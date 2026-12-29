@@ -98,7 +98,7 @@ The overlay is a set of panels you can show, hide and rearrange over the game:
 - **Salvage** — claim, wreck and salvaging state, with your rate.
 - **Reputation** — your standing with each organisation.
 - **Session Log** — travel, economy, mining and death events in one timeline.
-- **Journal** — a notepad that is saved between sessions.
+- **Journal** — a notepad that is saved between sessions. It also shows the plans you write on Periplus, if you turn that on.
 - **Blueprints** — crafting-pool progress, with a manual "owned" toggle.
 - **Infographics** — reference images you can pop up with a key.
 - **Radio** — in-game radio stations.
@@ -381,9 +381,9 @@ prices came from the same person, and when and where, but not which account it i
 stored price is deleted about 120 days after you saw it, or later if you see that
 market again, which updates it.
 
-Price sharing sends nothing else. Your journal and purchase ledger always stay on your PC,
-and your session history does too unless you turn on
-[career sync](#optional-your-career-online-periplus). The only way your logs leave it is the
+Price sharing sends nothing else. Your purchase ledger always stays on your PC, and so do your
+journal and session history unless you turn on
+[syncing with Periplus](#optional-your-career-online-periplus). The only way your logs leave it is the
 separate [diagnostic logs](#optional-diagnostic-logs) setting.
 **Unlink** disconnects at any time and stops sharing, but it does not delete prices
 you have already sent.
@@ -405,17 +405,23 @@ It's **off** unless you turn it on, and only the overlay can turn it on:
 2. Turn on **Sync my career to Periplus**.
 3. Open [Periplus](https://nicarras.com/star-citizen/periplus/) and sign in with the same Sigil account.
 
-- **What is sent:** your RSI handle, and for each play session: when you played, the game version,
+To plan your next session on the website, also turn on **Sync my journal and plans with Periplus**. It
+is a separate switch, also off. Your journal is then the same in both places, and your plans show in
+the Journal panel, where you can tick off their steps.
+
+- **What career sync sends:** your RSI handle, and for each play session: when you played, the game version,
   missions, places, ships, purchases, blueprints, deaths in a ship, and the aUEC amounts in the
   game's own log. Turning it on also sends the past sessions the overlay has recorded.
+- **What journal sync sends:** your notes, with the ship and place saved with each, and your plans.
+  Turning it on sends every note already in your journal. They never show in a profile you share.
 - **Never sent:** your wallet balance or anything else from the game's telemetry, other players'
   names, or your log files.
 - **Who can see it:** on the site, only you, when signed in. If you want to show your profile, you
   can turn on a link there, choose what it shows, and turn it off again at any time. The developer runs the storage, so
   could technically read it, but does not share or sell it.
 - **How long:** until you delete it. **Delete my online profile** in Settings, or **Delete my
-  profile** on the site, removes everything there and turns syncing off. Your own copy on your PC
-  stays. Turning the switch off only stops new uploads.
+  profile** on the site, removes everything there and turns both kinds of syncing off. Your own copy on your
+  PC stays. Turning a switch off only stops new uploads.
 
 ## Optional: diagnostic logs
 
