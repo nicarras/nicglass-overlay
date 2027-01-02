@@ -30,9 +30,9 @@
 
 <img src="images/hero.png" width="1000" alt="The overlay over Star Citizen in an Area18 corridor: the Trading panel lists this session's sales of Scrap, Waste, Corundum and Titanium with a session profit of +767,243 aUEC, and the Session Log below shows the shard, location and each sell request.">
 
-A see-through overlay for **Star Citizen** that sits on top of the game and shows your
-missions, cargo, trades, salvage, deliveries and reputation at a glance — without
-opening the MobiGlass.
+A free, see-through overlay for **Star Citizen** that keeps track of your hauling, salvage
+and trading while you fly. It sits on top of the game and shows your cargo stops, your
+wreck, your profit, your missions and your reputation without opening the MobiGlass.
 
 It works by reading the `Game.log` file that Star Citizen already writes to your disk.
 If you switch on the game's own telemetry service (Star Citizen 5.0), it also listens to
@@ -41,8 +41,9 @@ It never touches the game itself: no injected code, no memory reading, no automa
 input. See **[Is this safe to use?](#is-this-safe-to-use)**.
 
 > An unofficial, fan-made project. Not affiliated with Cloud Imperium Games.
-> **This is an early release (v0.2).** Expect rough edges, and please report them (see
-> [Bug reports and questions](#bug-reports-and-questions)).
+> **This is an early release (v0.5.3).** The newest version is always on the
+> [Releases](../../releases) page, with notes on what changed. Expect rough edges, and
+> please report them (see [Bug reports and questions](#bug-reports-and-questions)).
 
 ---
 
@@ -76,7 +77,7 @@ further down.
 - [Optional: OCR (reading numbers off your screen)](#optional-ocr-reading-numbers-off-your-screen)
 - [Optional: cloud price sharing](#optional-cloud-price-sharing)
 - [Optional: your career online (Periplus)](#optional-your-career-online-periplus)
-- [Optional: Discord on the touch panel](#optional-discord-on-the-touch-panel)
+- [Optional: touch panel on a second screen](#optional-touch-panel-on-a-second-screen)
 - [Optional: diagnostic logs](#optional-diagnostic-logs)
 - [Performance impact](#performance-impact)
 - [Troubleshooting](#troubleshooting)
@@ -89,26 +90,50 @@ further down.
 
 ## What it shows
 
-The overlay is a set of panels you can show, hide and rearrange over the game:
+The overlay is a set of panels you can show, hide and rearrange over the game.
 
-- **Mission Tracker** — every active mission, its objectives, reward and reputation
-  change.
-- **Deliveries** — mission cargo grouped by destination, with SCU per leg.
-- **Trading** — your buy-low / sell-high runs with running profit and loss, plus a
-  route **Advisor**.
-- **Salvage** — claim, wreck and salvaging state, with your rate.
-- **Reputation** — your standing with each organisation.
-- **Session Log** — travel, economy, mining and death events in one timeline.
-- **Journal** — a notepad that is saved between sessions. It also shows the plans you write on Periplus, if you turn that on.
-- **Blueprints** — crafting-pool progress, with a manual "owned" toggle.
-- **Infographics** — reference images you can pop up with a key.
-- **Radio** — in-game radio stations.
-- **Settings (⚙)** — the Game.log location, updates, hotkeys, appearance, OCR and
-  connections.
+**Hauling and salvage**
 
-There is no account to create and nothing to log in to. The overlay reads your
-Star Citizen handle from the log. The panels shown adapt to the ship you fly: an
-industrial ship brings up Salvage, a cargo ship brings up hauling.
+- **Deliveries:** the hauling contracts you have accepted, grouped by where the cargo goes,
+  with the SCU for each stop when the game states it. It also shows your aUEC per hour
+  this session and the hauling reputation you earned. Stops are listed in the order you
+  accepted them. It doesn't work out the shortest route.
+- **Salvage:** the claim and wreck you are on, whether your beam is working, and how
+  much material was wasted when it slipped.
+
+**Trading**
+
+- **Trading:** what you paid, what you sold for and your profit this session, plus where
+  to sell the cargo you are carrying.
+- **Advisor:** trade routes that fit your ship's SCU and your budget. You can limit them
+  to a start, a destination, or terminals that load for you.
+
+**Missions and progress**
+
+- **Mission Tracker:** every active mission, its objectives, reward and reputation change.
+- **Reputation:** your standing with each organization.
+- **Blueprints:** crafting-pool progress, with an "owned" switch you set yourself.
+- **Session Log:** travel, economy, mining and death events in one timeline.
+
+**Extras**
+
+- **Journal:** a notepad that is saved between sessions. It also shows the plans you write
+  on Periplus, if you turn that on.
+- **Radio:** community Star Citizen stations, with the current song where the station
+  publishes it.
+- **Infographics:** your own reference images, in a panel you open from the
+  [touch panel](#optional-touch-panel-on-a-second-screen).
+- **Settings (⚙):** the Game.log location, updates, hotkeys, appearance, OCR, the touch
+  panel and connections.
+
+**With the game's telemetry switched on** (Star Citizen 5.0), Trading also shows your
+wallet balance, how much of a cargo you can afford and the loading fees the game charged.
+The Session Log shows each change to your balance. Without it, everything else works the
+same.
+
+You don't need an account. Signing in is only for the optional online features further
+down. The overlay reads your Star Citizen handle from the log. The panels shown adapt to
+the ship you fly: an industrial ship brings up Salvage, a cargo ship brings up hauling.
 
 ## Before you start
 
@@ -133,7 +158,7 @@ You need:
    You can ignore the other files (`.blockmap`, `latest.yml`). The overlay's
    automatic updates use them behind the scenes.
 
-> Download the newest **regular** release (for example `0.1.0`). Releases marked
+> Download the newest **regular** release (for example `0.5.3`). Releases marked
 > *Pre-release* (versions such as `0.1.0-beta.12`) are beta test builds. You only need
 > one of those if you are helping test.
 
@@ -236,7 +261,9 @@ Each key also works with **`Ctrl`** held. For `Ctrl` + `Home`, use the **right**
 `Ctrl`: left `Ctrl` + `Home` also makes your character crouch.
 
 **To change a hotkey:** open **Settings → Hotkeys**, click **Set** next to the action,
-and press the new key combination. **Revert** puts the default back.
+and press the new key combination. **Revert** puts the default back. The same list has a
+show/hide key for the [touch panel](#optional-touch-panel-on-a-second-screen). It has no
+key until you set one.
 
 <img src="images/settings-hotkeys.png" width="640" alt="Settings, Hotkeys tab: a table of every hotkey with Set and Revert buttons.">
 
@@ -324,7 +351,7 @@ where it stands: `validated ✓`, `needs validation`, or `not calibrated`.
 | **Cargo Kiosk** | At a commodity terminal, pick a commodity and press **Buy** to open the **Confirmation** dialog (then **Cancel**; you don't have to buy) | Both the `EST. LOADING TIME` line **and** the `CARGO AUTO-LOAD: ¤…` line, together |
 | **Commodity Kiosk** | A commodity terminal's Buy / Local Market Value list | The **rows of commodities and prices**. Leave out the header and filter buttons |
 | **Salvage Buffer** | Sitting in a salvage ship (e.g. a Vulture), looking at the salvage HUD | The word `DEPOT` **and** its `x / y SCU` value together. An empty `0.0 / 13.0 SCU` is fine |
-| **Reputation** | MobiGlass → **Reputation**, on an organisation where your current rank tile is highlighted | The **row of rank tiles**, with your highlighted tile fully inside. The overlay picks out the highlighted one |
+| **Reputation** | MobiGlass → **Reputation**, on an organization where your current rank tile is highlighted | The **row of rank tiles**, with your highlighted tile fully inside. The overlay picks out the highlighted one |
 
 Here is what a validated box looks like on those screens (the ringed part is what the reading needs):
 
@@ -389,8 +416,6 @@ separate [diagnostic logs](#optional-diagnostic-logs) setting.
 **Unlink** disconnects at any time and stops sharing, but it does not delete prices
 you have already sent.
 
-<img src="images/settings-connections.png" width="640" alt="Settings, Connections tab before linking: Account shows not linked, a sign-in button, and the Share my market data and Use community prices switches, both off.">
-
 **Known limitation:** sharing prices between players is new. Uploading and reading
 back your own prices is tested, but the full exchange between two real players'
 accounts has not been exercised yet; it is still being verified. If a
@@ -424,10 +449,29 @@ the Journal panel, where you can tick off their steps.
   profile** on the site, removes everything there and turns both kinds of syncing off. Your own copy on your
   PC stays. Turning a switch off only stops new uploads.
 
-## Optional: Discord on the touch panel
+## Optional: touch panel on a second screen
 
-If you use the touch panel on a second screen, its Deck can mute and deafen you in the
-Discord app on the same PC.
+If you have a second monitor that takes touch, the overlay can show a set of large,
+touch-friendly pages on it. It's **off** unless you turn it on.
+
+1. Press **`Insert`** and open **Settings (⚙) → General → Touch panel**.
+2. Under **Monitor**, pick the touch monitor, not the one Star Citizen is on.
+3. Switch on **Show the touch panel**.
+
+The pages are **Glance**, **Ship**, **Pre-flight**, **Debrief**, **On foot**,
+**Collections**, **Deck** and **Keybinds**. The Deck holds the overlay controls:
+
+- **Game volume:** a slider, − / + and mute for the game alone. It uses the same per-app
+  volume as Windows' own Volume Mixer, so it needs no sign-in.
+- **Hear Discord:** one tap turns the game down so you can hear a call. A second tap puts
+  it back.
+
+The shield, hull and quantum drive displays need the game's telemetry switched on. They
+are new, so please report anything that looks wrong.
+
+### Discord mute and deafen
+
+The Deck can also mute and deafen you in the Discord app on the same PC.
 
 - **Who can use it:** for now, only the developer and people invited to test it. Discord
   limits this permission, so for anyone else the button says it is not allowed.
@@ -436,9 +480,6 @@ Discord app on the same PC.
   only for mute and deafen. It does not read messages, and it does not listen to calls.
 - **What is kept:** a sign-in key from Discord, encrypted on your PC. To take the
   permission back, remove the app in Discord under **User Settings → Authorized Apps**.
-
-The Deck's game volume needs no sign-in. It uses the same per-app volume as Windows'
-own Volume Mixer.
 
 ## Optional: diagnostic logs
 
@@ -459,7 +500,11 @@ separate setting in Settings → Connections, independent of price sharing.
     account ID, the handles of players near you, locations, play times, and your
     PC's hardware and Windows version;
   - the overlay's own log, including the readings it made from your screen (prices,
-    mission titles, reputation).
+    mission titles, reputation);
+  - readings from the game's telemetry (ship and character readings, wallet changes),
+    **only** if you also turn on **Also include Star Citizen telemetry data in shared
+    logs**. That switch is off in every build. While it is off, those lines are removed
+    from the copy that is sent.
 - **Removed before sending:** your PC's name, its network addresses, your Windows
   user name and home folder, and any screen text the overlay read but could not
   recognise (it could be chat or other players' names). Screenshots and OCR
@@ -486,7 +531,8 @@ are a tester, or a GitHub issue that gives only the upload ID, not your handle.
 We measure the overlay's cost to the game with PresentMon, watching Star Citizen's own
 frames. Each run is 90 seconds in the same hangar scene, and the three setups are
 compared within a single run. Test PC: RTX 4080 Super at 3840×1600 (measured
-2026-09-28).
+2026-09-28). That was before version 0.1.0, so the touch panel and the game's telemetry
+are not included.
 
 | Setup | Avg FPS vs. no overlay | 1% low vs. no overlay | Frames over 100 ms |
 |---|---|---|---|
